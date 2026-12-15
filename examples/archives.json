@@ -1,0 +1,79 @@
+[
+  {
+    "tracks": 96,
+    "notes": 9333,
+    "patterns": 645,
+    "WAV": 96,
+    "Live": 0,
+    "ppq": 960,
+    "controllers": 122912,
+    "sha256": "0c1d9a8b27030dfa33431c95741843723a83b9c5e03d3a8ef2266c90f53593a6",
+    "path": "examples/Rondeau/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 96,
+    "notes": 9333,
+    "patterns": 645,
+    "WAV": 42,
+    "Live": 54,
+    "ppq": 960,
+    "controllers": 122912,
+    "sha256": "21dad57984476c18e60268d013aa89e51511672aa666292e7539426ce87e917f",
+    "path": "examples/Rondeau/FL-Studio/Nacre_Live.zip"
+  },
+  {
+    "tracks": 63,
+    "notes": 8309,
+    "patterns": 801,
+    "WAV": 63,
+    "Live": 0,
+    "ppq": 960,
+    "controllers": 2071,
+    "sha256": "b6e64184f5ad6efcc7b7b1f7048ed0c114b61a0956488ffc7bd4bd3bc85bf07d",
+    "path": "examples/Fontaine/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 63,
+    "notes": 8309,
+    "patterns": 801,
+    "WAV": 31,
+    "Live": 32,
+    "ppq": 960,
+    "controllers": 2071,
+    "sha256": "2c45598e93f3bedeeccc3b0c99394d8354c143d41983f5e9fb7dc42ca0c84b68",
+    "path": "examples/Fontaine/FL-Studio/Nacre_Live.zip"
+  },
+  {
+    "tracks": 58,
+    "notes": 7223,
+    "patterns": 800,
+    "WAV": 58,
+    "Live": 0,
+    "ppq": 960,
+    "controllers": 205377,
+    "sha256": "e4a3209859c16963aa17174a9655ae10b1082e313689c44d6157b15ff70135a1",
+    "path": "examples/Sumeru/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 58,
+    "notes": 7223,
+    "patterns": 800,
+    "WAV": 0,
+    "Live": 58,
+    "ppq": 960,
+    "controllers": 205377,
+    "sha256": "97e89275d1d8e53a57099a0a036a56b4c38399e87d7f146306c0df6e5d53c738",
+    "path": "examples/Sumeru/FL-Studio/Nacre_Live.zip"
+  },
+  {
+    "tracks": 62,
+    "notes": 9220,
+    "patterns": 672,
+    "WAV": 62,
+    "Live": 0,
+    "ppq": 960,
+    "controllers": 163620,
+    "sha256": "30cd3800d8dbd15e0bcc246e6886edfc03307591b5bdada9583a9e068b66bdca",
+    "path": "examples/Liyue/FL-Studio/Nacre_MIDI.zip"
+  }
+]

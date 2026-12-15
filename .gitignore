@@ -1,0 +1,37 @@
+# Private session data, local libraries and generated files
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+*.log
+*.tmp
+_work/
+media/
+library/
+exports/
+runtime/
+upstream/
+live/bin/
+Nacre.exe
+.DS_Store
+Thumbs.db
+*.wav
+*.aiff
+*.ncb
+*.vst3
+*.dll
+*.key
+*.pfx
+*.pem
+*.zip
+!examples/*/FL-Studio/*.zip
+projects/*
+!projects/花与剑的轮舞 · r22.nacre
+!projects/枫丹 · 第十二版.nacre
+!projects/须弥 Sumeru · v2.3b.nacre
+!projects/璃月 Liyue · 低音修订版.nacre
+!projects/潮汐邮局.nacre
+!projects/潮汐邮局 · 音乐会版.nacre

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121519"><title>Nacre · 编曲工作站</title>
+<link rel="icon" href="/studio/nacre.svg">
+<link rel="stylesheet" href="/studio/app.css">
+</head>
+<body>
+<header id="top">
+ <div class="brand"><img src="/studio/nacre.svg" width="34" height="34" alt="">Nacre</div>
+ <div class="fileactions">
+  <button id="files" class="plain" title="工程与文件  Ctrl+O"><i data-i="folder"></i><span id="title">加载中</span><i data-i="down" class="tiny"></i></button>
+  <button data-i="save" id="save" title="保存工程  Ctrl+S"></button>
+  <div class="sep"></div>
+  <button data-i="undo" id="undo" title="撤销  Ctrl+Z"></button><button data-i="redo" id="redo" title="重做  Ctrl+Y"></button>
+ </div>
+ <div class="transport">
+  <button data-i="prev" id="prev" title="回到起点  Home"></button>
+  <button data-i="stop" id="stop" title="停止  Enter"></button>
+  <button data-i="play" id="play" title="播放或暂停  空格"></button>
+  <button data-i="rec" id="rec" title="录制 MIDI  R"></button>
+  <button data-i="loop" id="loop" title="循环选区  L"></button>
+  <button data-i="metro" id="metro" title="节拍器  M"></button>
+ </div>
+ <div class="lcd">
+  <div id="clock"><b id="time">00:00.000</b><small id="beat">001 . 01 . 000</small></div>
+  <label title="初始速度，双击 BPM 打开速度图"><input type="number" id="bpm" value="108" min="30" max="300" step="1"><small id="tempomap">BPM</small></label>
+  <button id="signature" title="调性、拍号、和弦与速度图"><b id="meter">3/4</b><small id="key">D 小调</small></button>
+ </div>
+ <button id="meters" title="主输出与空间"><canvas id="master"></canvas><small>MASTER</small></button>
+ <button id="export" class="primary"><i data-i="export"></i>导出</button>
+</header>
+<div id="work">
+ <aside id="side">
+  <nav id="tabs"><button data-side="ai"><i data-i="spark"></i>AI 编曲</button><button data-side="bank"><i data-i="bank"></i>音色库</button><button data-side="inspector"><i data-i="settings"></i>通道</button></nav>
+  <div id="panel"></div>
+ </aside>
+ <main id="surface">
+  <section id="arranger">
+   <div class="toolbar" id="abar">
+    <button id="collapse" data-i="side" title="显示或收起侧栏  B"></button>
+    <strong>编曲</strong><span class="count" id="tracksCount"></span>
+    <button id="add" title="添加轨道  Ctrl+T"><i data-i="plus"></i>轨道</button>
+    <div class="sep"></div>
+    <div class="group" id="arr-tools">
+     <button data-tool="pick" title="选择与移动片段  1" data-i="arrow"></button>
+     <button data-tool="cut" title="分割片段  2" data-i="cut"></button>
+     <button data-tool="rubber" title="擦除片段  3" data-i="eraser"></button>
+    </div>
+    <button id="mark" title="段落标记和时间变换"><i data-i="flag"></i>标记</button>
+    <span class="spacer"></span>
+    <button id="selection" title="小节选区，可在标尺上拖动"><i data-i="range"></i><span>1 – 8</span></button>
+    <button id="follow" title="播放跟随" data-i="follow"></button>
+    <button id="rowview" title="切换轨道高度" data-i="layers"></button>
+    <div class="sep"></div>
+    <button id="minus" data-i="minus" title="缩小时间线  -"></button>
+    <input type="range" id="zoom" min="0" max="100" step=".1" title="时间线缩放">
+    <button id="plus" data-i="plus" title="放大时间线  +"></button>
+    <button id="fit" data-i="fit" title="适应工程  F"></button>
+   </div>
+   <div id="playlist">
+    <div id="thead"><div><span>轨道</span><button id="sort" data-i="list" title="轨道操作"></button></div><div><span>和弦</span><button id="editChords" data-i="pen" title="编辑和弦"></button></div></div>
+    <div class="canvasbox" id="ruler"><canvas></canvas></div>
+    <div id="heads"><div></div></div>
+    <div id="ascroll"><div id="aworld"><canvas id="tracks"></canvas></div></div>
+    <div id="cursor" class="cursor"></div>
+   </div>
+  </section>
+  <div id="resize" title="拖动调整编辑区"></div>
+  <section id="dock">
+   <div class="toolbar" id="dbar">
+    <div id="d-tabs"><button data-dock="roll"><i data-i="piano"></i>钢琴卷帘</button><button data-dock="mixer"><i data-i="mix"></i>调音台</button><button data-dock="steps"><i data-i="steps"></i>步进</button><button data-dock="auto"><i data-i="curve"></i>自动化</button></div>
+    <div class="sep"></div>
+    <select id="curr" title="当前轨道"></select><span class="spacer"></span>
+    <div id="dtools"></div>
+    <button data-i="expand" id="expand" title="展开编辑区"></button>
+    <button data-i="down" id="hideDock" title="切换编辑区  Tab"></button>
+   </div>
+   <div id="editor"></div>
+  </section>
+ </main>
+</div>
+<footer>
+ <span id="engineState"><b class="led"></b> 本地引擎</span><span id="rate">48 kHz</span>
+ <div class="sep"></div><span id="status">载入工程</span>
+ <span class="spacer"></span>
+ <button id="kbd" title="电脑键盘演奏，Z X 调整八度"><i data-i="keyboard"></i><span>键盘 C4</span></button>
+ <button id="midi" title="连接 MIDI 输入"><i data-i="midi"></i>MIDI</button>
+ <button id="mic" title="录制麦克风"><i data-i="mic"></i>录音</button>
+ <button id="help" data-i="help" title="操作与快捷键  ?"></button>
+</footer>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="context" hidden></div>
+<dialog id="modal"><div class="modalTop"><strong></strong><button data-i="x" id="dismiss" title="关闭"></button></div><div id="modalBody"></div></dialog>
+<input type="file" id="file" accept=".flp,.zip,.mid,.midi,.json,.nacre,.wav,.mp3,.aiff,.aif,.flac,.ogg,.opus" hidden>
+<div id="splash"><img src="/studio/nacre.svg" width="58" alt=""><div>Nacre</div><small>正在载入本地乐团…</small></div>
+<script type="module" src="/studio/app.js"></script>
+</body></html>
