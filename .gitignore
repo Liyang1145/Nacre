@@ -28,6 +28,7 @@ Thumbs.db
 *.pem
 *.zip
 !examples/*/FL-Studio/*.zip
+!examples/*/Score/*.zip
 projects/*
 !projects/花与剑的轮舞 · r22.nacre
 !projects/枫丹 · 第十二版.nacre
