@@ -119,5 +119,27 @@
     "controllers": 0,
     "sha256": "d6432c36f1ec3eec42503ead5a8290fcbe775b87730b95c90790a174b2f672e8",
     "path": "examples/HopeFeathers/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 62,
+    "notes": 7501,
+    "patterns": 947,
+    "WAV": 62,
+    "Live": 0,
+    "ppq": 960,
+    "controllers": 0,
+    "sha256": "1ccb74fc1f57cdfa4ca10f3458bb0a74c1cd6b70f86592ec16d1f488a7bef93e",
+    "path": "examples/Natlan/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 62,
+    "notes": 7501,
+    "patterns": 947,
+    "WAV": 34,
+    "Live": 28,
+    "ppq": 960,
+    "controllers": 0,
+    "sha256": "1a4fb68e15e5fe78cb6103a0fa748ddacccaf1ec79b9347483a1dd4129a8e382",
+    "path": "examples/Natlan/FL-Studio/Nacre_Live.zip"
   }
 ]
