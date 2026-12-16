@@ -4,6 +4,12 @@
 
 [可编辑 FLP 卷帘整包（61 个预听 WAV）](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_MIDI.zip) · [Nacre Live 插件版（55 轨插件 + 6 WAV）](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_Live.zip) · [Nacre 源工程](../../projects/须弥%20Sumeru%20·%20v2.7.nacre) · [完整 MIDI](Sumeru.mid)
 
+## A3 五线谱总谱与演奏谱包（59 声部 / 60 行谱表 · 7,339/7,339 零漏音）
+
+- **全编总谱（31 页 A3，含 154 条弯音附表）**：[PDF](Score/Sumeru_Full_Score.pdf) · [MusicXML 4.0](Score/Sumeru_Full_Score.musicxml) · [MuseScore 4](Score/Sumeru_Full_Score.mscz)
+- **演奏版总谱（32 页 A3，隐藏空行 + A–AD 30 排练号与弯音双向跳转）**：[PDF](Score/Sumeru_Performance_Score.pdf) · [MusicXML 4.0](Score/Sumeru_Performance_Score.musicxml) · [MuseScore 4](Score/Sumeru_Performance_Score.mscz)
+- **合排速查与便携谱包**：[合排速查 2 页 PDF](Score/Sumeru_Rehearsal_Guide.pdf) · [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Pack.zip)
+
 ## v2.6 → v2.7 修订要点（16 组随机等响盲听择优合入 3 组）
 
 - **01:45.44–01:46.37（气鸣短句）**：中音长笛前五音收短，首音与第四音补入轻圆号同度衬托，完整保留 34 音及七轮交替。
