@@ -44,37 +44,48 @@
     "path": "examples/Fontaine/FL-Studio/Nacre_Live.zip"
   },
   {
-    "tracks": 58,
-    "notes": 7223,
-    "patterns": 800,
-    "WAV": 58,
+    "tracks": 61,
+    "notes": 7258,
+    "patterns": 822,
+    "WAV": 61,
     "Live": 0,
     "ppq": 960,
-    "controllers": 205377,
-    "sha256": "e4a3209859c16963aa17174a9655ae10b1082e313689c44d6157b15ff70135a1",
+    "controllers": 12430,
+    "sha256": "1e9381b1999e3bd205550827bd0a365c0837bc780aadc43d7df8b9ea9a620ae0",
     "path": "examples/Sumeru/FL-Studio/Nacre_MIDI.zip"
   },
   {
-    "tracks": 58,
-    "notes": 7223,
-    "patterns": 800,
-    "WAV": 0,
-    "Live": 58,
+    "tracks": 61,
+    "notes": 7258,
+    "patterns": 822,
+    "WAV": 6,
+    "Live": 55,
     "ppq": 960,
-    "controllers": 205377,
-    "sha256": "97e89275d1d8e53a57099a0a036a56b4c38399e87d7f146306c0df6e5d53c738",
+    "controllers": 12430,
+    "sha256": "9d873ad2870e2567d170c91d6cf0ecc1f5476436110773f35ea37f09a34fa198",
     "path": "examples/Sumeru/FL-Studio/Nacre_Live.zip"
   },
   {
-    "tracks": 62,
-    "notes": 9220,
-    "patterns": 672,
-    "WAV": 62,
+    "tracks": 67,
+    "notes": 9234,
+    "patterns": 682,
+    "WAV": 67,
     "Live": 0,
     "ppq": 960,
-    "controllers": 163620,
-    "sha256": "30cd3800d8dbd15e0bcc246e6886edfc03307591b5bdada9583a9e068b66bdca",
+    "controllers": 13034,
+    "sha256": "3e8076c4366b8294195779929a16ac87e98b274d5f62a00f50ad4db037ddbccf",
     "path": "examples/Liyue/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 67,
+    "notes": 9234,
+    "patterns": 682,
+    "WAV": 37,
+    "Live": 30,
+    "ppq": 960,
+    "controllers": 13034,
+    "sha256": "fecb9de864827fa981dd4a531e055448338763bb10d2ae07f7621411d567a364",
+    "path": "examples/Liyue/FL-Studio/Nacre_Live.zip"
   },
   {
     "tracks": 28,
@@ -97,5 +108,16 @@
     "controllers": 5373,
     "sha256": "8ffc7a3ae0c1419b675d6eaabdc7659111c0d14a6305d521465f1536692396f0",
     "path": "examples/Hengshan/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 20,
+    "notes": 9320,
+    "patterns": 327,
+    "WAV": 20,
+    "Live": 0,
+    "ppq": 960,
+    "controllers": 0,
+    "sha256": "d6432c36f1ec3eec42503ead5a8290fcbe775b87730b95c90790a174b2f672e8",
+    "path": "examples/HopeFeathers/FL-Studio/Nacre_MIDI.zip"
   }
 ]
