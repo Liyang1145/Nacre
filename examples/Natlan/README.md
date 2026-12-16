@@ -4,6 +4,12 @@
 
 [可编辑 FLP 卷帘整包（76 个预听 WAV）](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/FL-Studio/Nacre_MIDI.zip) · [Nacre Live 插件版](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/FL-Studio/Nacre_Live.zip) · [Nacre 源工程](../../projects/纳塔%20Natlan%20·%20v2.nacre) · [完整 MIDI](Natlan.mid)
 
+## A3 五线谱总谱与演奏谱包（基于 v1 · 55 声部 / 56 行谱表 · 7,501/7,501 零漏音）
+
+- **全编总谱（24 页 A3，含 107 条弯音附表）**：[PDF](Score/Natlan_Full_Score.pdf) · [MusicXML 4.0](Score/Natlan_Full_Score.musicxml) · [MuseScore 4](Score/Natlan_Full_Score.mscz)
+- **演奏版总谱（34 页 A3，隐藏空行 + A–R 排练与弯音双向跳转）**：[PDF](Score/Natlan_Performance_Score.pdf) · [MusicXML 4.0](Score/Natlan_Performance_Score.musicxml) · [MuseScore 4](Score/Natlan_Performance_Score.mscz)
+- **合排速查与便携谱包**：[合排速查 2 页 PDF](Score/Natlan_Rehearsal_Guide.pdf) · [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/Score/Natlan_Performance_Pack.zip)
+
 ## v1 → v2 第二轮精校要点（757.7 秒随机等响盲听择优合入 6 组）
 
 - **127–142s 独唱领线 & 149s 三连短呼**：男声领唱独立出前置声部并辅以居中弱奏单簧管托出轮廓；三次短呼精调至 `149.387 / 149.754 / 150.091s`，三个答部错开 2–9 ms，起收更干脆。
