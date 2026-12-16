@@ -4,6 +4,12 @@
 
 [可编辑 FLP 卷帘整包（67 个预听 WAV）](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/FL-Studio/Nacre_MIDI.zip) · [Nacre Live 插件版（30 轨插件 + 37 WAV）](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/FL-Studio/Nacre_Live.zip) · [Nacre 源工程](../../projects/璃月%20Liyue%20·%20终极精校版.nacre) · [完整 MIDI](Liyue.mid)
 
+## A3 五线谱总谱与演奏谱包（51 声部 / 54 行谱表 · 9,246/9,246 零漏音）
+
+- **全编总谱（34 页 A3）**：[PDF](Score/Liyue_Full_Score.pdf) · [MusicXML 4.0](Score/Liyue_Full_Score.musicxml) · [MuseScore 4](Score/Liyue_Full_Score.mscz)
+- **演奏版总谱（33 页 A3，隐藏空行 + A–Z 排练书签）**：[PDF](Score/Liyue_Performance_Score.pdf) · [MusicXML 4.0](Score/Liyue_Performance_Score.musicxml) · [MuseScore 4](Score/Liyue_Performance_Score.mscz)
+- **合排速查与便携谱包**：[合排速查 2 页 PDF](Score/Liyue_Rehearsal_Guide.pdf) · [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/Score/Liyue_Performance_Pack.zip)
+
 ## 终极精校版修订要点（26 组随机等响盲听择优合入 10 组）
 
 - **全曲 67 轨零异响底线**：完整保持 `2:30` 及全曲低铜循环异响归零（`step/edge/DC` 与低铜循环延展告警全 0）。
