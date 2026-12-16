@@ -45,24 +45,24 @@
   },
   {
     "tracks": 61,
-    "notes": 7261,
-    "patterns": 822,
+    "notes": 7339,
+    "patterns": 825,
     "WAV": 61,
     "Live": 0,
     "ppq": 960,
     "controllers": 12430,
-    "sha256": "58f6b48235c7246d161f8cd26c92b38fb10a9cde2e40b53df36d672927b64565",
+    "sha256": "08313b46a5a800ca79909436bf64953ff3604626faa4b8311c81a6602093f329",
     "path": "examples/Sumeru/FL-Studio/Nacre_MIDI.zip"
   },
   {
     "tracks": 61,
-    "notes": 7261,
-    "patterns": 822,
+    "notes": 7339,
+    "patterns": 825,
     "WAV": 6,
     "Live": 55,
     "ppq": 960,
     "controllers": 12430,
-    "sha256": "278422556320ce919c5e2e2aa1b2588ef964691130fa61aba0ef43dc2351ab72",
+    "sha256": "baef9d96894b8200232c59bca40c9cd59734a1ea9e017e186460906e68680eac",
     "path": "examples/Sumeru/FL-Studio/Nacre_Live.zip"
   },
   {
