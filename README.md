@@ -10,7 +10,9 @@
 
 新增 **ChiliChill 器乐重演**　[啊！美丽卡洛](examples/Carlo/) · [衡山路宛平路](examples/Hengshan/) · [Pluck 演奏音色](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Pluck.zip)
 
-**直接用 FL Studio 的读者选 FLP 整包。** 下载 ZIP 后在 FL 中打开，或将整个包解到同一目录，再打开里面的 `Nacre_MIDI.flp`。每包都有独立的 Pattern、钢琴卷帘、速度与控制事件、Nacre 工程快照和配套 WAV。请把 WAV 与 FLP 放在一起。
+**下载带制作音色的分轨工程**　[啊！美丽卡洛 · 30 分轨](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/Carlo_Band.zip) · [衡山路宛平路 · 29 分轨](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/Hengshan_Band.zip)。每包包含分轨混音和带静音谱轨的两个 FLP，完整解压后使用。两首均已移除原唱和人声效果轨。
+
+**只想看谱和改音符，可下载表格中的轻量 FLP 整包。** 下载 ZIP 后在 FL 中打开，或将整个包解到同一目录，再打开里面的 `Nacre_MIDI.flp`。每包都有独立的 Pattern、钢琴卷帘、速度与控制事件、Nacre 工程快照和配套 WAV。请把 WAV 与 FLP 放在一起。
 
 | 作品 | 轨数 | 音符 | FLP 整包 | MIDI | 更多 |
 | --- | ---: | ---: | --- | --- | --- |
