@@ -1,6 +1,6 @@
 # Nacre
 
-**在本地编曲、写钢琴卷帘，把整首作品带进 FL Studio 继续改。** Nacre 是一套为管弦乐重演制作的 Windows 编曲宿主。仓库包含编辑器、音频引擎、桌面壳、Nacre Live 乐器源码，以及六个可以打开的工程。
+**在本地编曲、写钢琴卷帘，把整首作品带进 FL Studio 继续改。** Nacre 是一套为管弦乐重演制作的 Windows 编曲宿主。仓库包含编辑器、音频引擎、桌面壳、Nacre Live 乐器源码，以及八个可以打开的工程。
 
 [下载《花与剑的轮舞》完整 FLP 包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_MIDI.zip) · [其他作品](#作品工程) · [从源码运行](#本地运行) · [FL Studio 交换](docs/FL-Studio.md)
 
@@ -8,10 +8,14 @@
 
 ## 作品工程
 
+新增 **ChiliChill 器乐重演**　[啊！美丽卡洛](examples/Carlo/) · [衡山路宛平路](examples/Hengshan/) · [Pluck 演奏音色](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Pluck.zip)
+
 **直接用 FL Studio 的读者选 FLP 整包。** 下载 ZIP 后在 FL 中打开，或将整个包解到同一目录，再打开里面的 `Nacre_MIDI.flp`。每包都有独立的 Pattern、钢琴卷帘、速度与控制事件、Nacre 工程快照和配套 WAV。请把 WAV 与 FLP 放在一起。
 
-| 作品 | 轨数 | 音符 | FLP 整包 | MIDI | 选配 Live |
+| 作品 | 轨数 | 音符 | FLP 整包 | MIDI | 更多 |
 | --- | ---: | ---: | --- | --- | --- |
+| [啊！美丽卡洛](projects/啊！美丽卡洛%20·%20原曲还原版.nacre) | 28 | 6,110 | [卷帘整包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/FL-Studio/Nacre_MIDI.zip) | [同步](examples/Carlo/Carlo_Sync.mid) · [网格](examples/Carlo/Carlo_Grid.mid) | [工程说明](examples/Carlo/) |
+| [衡山路宛平路](projects/衡山路宛平路%20·%20音色重制版.nacre) | 38 | 5,586 | [卷帘整包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Nacre_MIDI.zip) | [同步](examples/Hengshan/Hengshan_Sync.mid) · [网格](examples/Hengshan/Hengshan_Grid.mid) | [工程说明](examples/Hengshan/) |
 | [花与剑的轮舞](projects/花与剑的轮舞%20·%20r22.nacre) | 96 | 9,333 | [96 个 WAV](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_MIDI.zip) | [下载](examples/Rondeau/Rondeau.mid) | [54 轨插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_Live.zip) |
 | [枫丹 Fontaine](projects/枫丹%20·%20第十二版.nacre) | 63 | 8,309 | [63 个 WAV](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/FL-Studio/Nacre_MIDI.zip) | [下载](examples/Fontaine/Fontaine.mid) | [32 轨插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/FL-Studio/Nacre_Live.zip) |
 | [须弥 Sumeru](projects/须弥%20Sumeru%20·%20v2.3b.nacre) | 58 | 7,223 | [58 个 WAV](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_MIDI.zip) | [下载](examples/Sumeru/Sumeru.mid) | [58 轨插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_Live.zip) |
@@ -20,7 +24,7 @@
 - **音色**　整包每轨附一个按根音生成的合成预听音色，便于听音高、节奏和检查配器。正式重演使用的多力度采样库、空间响应和第三方插件需自行配置。两种播放效果有明显差别。
 - **Live**　选配工程依赖 [Nacre Live 乐器](live/README.md)。尚未装插件时先用左侧的 FLP 整包。
 - **创作示例**　[潮汐邮局](projects/潮汐邮局.nacre) 和 [音乐会版](projects/潮汐邮局%20·%20音乐会版.nacre) 是两份原创工程，编曲过程可对照 [主题写作](tools/tide.py) 和 [乐队展开](tools/concert.py)。
-- **版本**　前四首为 HOYO-MiX 作品的非官方听写与重演。《花与剑的轮舞》《枫丹》作曲苑迪萌，《须弥》《璃月》作曲陈致逸。工程中的音符、八度、音色与演奏法含听写判断。仓库不含原曲录音、分离声部或第三方改编谱。
+- **版本**　《啊！美丽卡洛》和《衡山路宛平路》为 ChiliChill 作品的器乐重演。另四首为 HOYO-MiX 作品的非官方听写与重演。《花与剑的轮舞》《枫丹》作曲苑迪萌，《须弥》《璃月》作曲陈致逸。工程中的音符、八度、音色与演奏法含听写判断。仓库不含原曲录音、分离声部或第三方改编谱。
 
 ## 本地运行
 
@@ -51,7 +55,7 @@ py -3.12 -m venv .venv
 
 ## 核验
 
-在安装依赖后运行 `.\.venv\Scripts\python.exe -m pytest -q`。默认测试覆盖无音源启动、试听、MIDI 和七个 FLP ZIP 的解析与音符回读。其他测试使用制作环境中的音色库或插件。FLP 以 FL Studio 20 的结构为目标，回读测试无法代替各版本 FL Studio 中的实际加载与试听。
+在安装依赖后运行 `.\.venv\Scripts\python.exe -m pytest -q`。默认测试覆盖无音源启动、试听、MIDI 和九个卷帘 ZIP 的解析与音符回读。其他测试使用制作环境中的音色库或插件。FLP 以 FL Studio 20 的结构为目标，回读测试无法代替各版本 FL Studio 中的实际加载与试听。
 
 [运行与素材说明](docs/Setup.md) · [工程交换和版本限制](docs/FL-Studio.md)
 

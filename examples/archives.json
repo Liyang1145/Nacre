@@ -75,5 +75,27 @@
     "controllers": 163620,
     "sha256": "30cd3800d8dbd15e0bcc246e6886edfc03307591b5bdada9583a9e068b66bdca",
     "path": "examples/Liyue/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 28,
+    "notes": 6110,
+    "patterns": 363,
+    "WAV": 28,
+    "Live": 0,
+    "ppq": 960,
+    "controllers": 7395,
+    "sha256": "50a8f80874996943bf63b5b06f76aa89cccc12a91ef93dd4ff6f1137430261c8",
+    "path": "examples/Carlo/FL-Studio/Nacre_MIDI.zip"
+  },
+  {
+    "tracks": 38,
+    "notes": 5586,
+    "patterns": 324,
+    "WAV": 38,
+    "Live": 0,
+    "ppq": 960,
+    "controllers": 5373,
+    "sha256": "8ffc7a3ae0c1419b675d6eaabdc7659111c0d14a6305d521465f1536692396f0",
+    "path": "examples/Hengshan/FL-Studio/Nacre_MIDI.zip"
   }
 ]
