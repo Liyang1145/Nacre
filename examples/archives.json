@@ -110,36 +110,36 @@
     "path": "examples/Hengshan/FL-Studio/Nacre_MIDI.zip"
   },
   {
-    "tracks": 20,
-    "notes": 9320,
-    "patterns": 327,
-    "WAV": 20,
+    "tracks": 34,
+    "notes": 9287,
+    "patterns": 573,
+    "WAV": 34,
     "Live": 0,
     "ppq": 960,
     "controllers": 0,
-    "sha256": "d6432c36f1ec3eec42503ead5a8290fcbe775b87730b95c90790a174b2f672e8",
+    "sha256": "5b919301daaf25fcf95bf70bb0245351237afd449e22b4ed0b46730c523aa183",
     "path": "examples/HopeFeathers/FL-Studio/Nacre_MIDI.zip"
   },
   {
-    "tracks": 62,
-    "notes": 7501,
-    "patterns": 947,
-    "WAV": 62,
+    "tracks": 76,
+    "notes": 7589,
+    "patterns": 968,
+    "WAV": 76,
     "Live": 0,
     "ppq": 960,
     "controllers": 0,
-    "sha256": "1ccb74fc1f57cdfa4ca10f3458bb0a74c1cd6b70f86592ec16d1f488a7bef93e",
+    "sha256": "5b0bf04e55f8c4ddbbbfc14791529c7cac1def5ca674b412ca73015f16607f37",
     "path": "examples/Natlan/FL-Studio/Nacre_MIDI.zip"
   },
   {
-    "tracks": 62,
-    "notes": 7501,
-    "patterns": 947,
-    "WAV": 34,
-    "Live": 28,
+    "tracks": 76,
+    "notes": 7589,
+    "patterns": 968,
+    "WAV": 45,
+    "Live": 31,
     "ppq": 960,
     "controllers": 0,
-    "sha256": "1a4fb68e15e5fe78cb6103a0fa748ddacccaf1ec79b9347483a1dd4129a8e382",
+    "sha256": "ffe0babcf735fc80b3afa0c515e3b162122ee830efa2acc0692ee62223b7b73c",
     "path": "examples/Natlan/FL-Studio/Nacre_Live.zip"
   }
 ]
