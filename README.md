@@ -1,6 +1,6 @@
 # Nacre
 
-**在本地编曲、写钢琴卷帘，把整首作品带进 FL Studio 继续改。** Nacre 是一套为管弦乐重演制作的 Windows 编曲宿主。仓库包含编辑器、音频引擎、桌面壳、Nacre Live 乐器源码，以及八个可以打开的工程。
+**面向 AI 理解与编曲操作、并专注高水准可视化展示的 Windows 本地音乐宿主；导出的 FLP 工程包方便人类在 FL Studio 中直接继续编辑。** 仓库包含编辑器、音频引擎、桌面壳、Nacre Live 乐器源码，以及八个可以打开的工程。
 
 [下载《花与剑的轮舞》完整 FLP 包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_MIDI.zip) · [其他作品](#作品工程) · [从源码运行](#本地运行) · [FL Studio 交换](docs/FL-Studio.md)
 
