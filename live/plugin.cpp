@@ -21,7 +21,7 @@ static void str16(Steinberg::char16* buf,const wchar_t* text,int cap=128){
 }
 constexpr const wchar_t* paramNames[Count]={L"Part",L"Level",L"Attack",L"Release",L"Expression",L"Pitch Bend",L"Sustain",L"Bypass"};
 constexpr const wchar_t* units[Count]={L"",L"dB",L"ms",L"ms",L"%",L"st",L"",L""};
-constexpr int steps[Count]={56,0,0,0,0,0,1,1};
+constexpr int steps[Count]={Slots-1,0,0,0,0,0,1,1};
 struct Saved{uint32_t signature,version;double values[Count];};
 struct Live final : IComponent, IAudioProcessor, IEditController, IMidiMapping {
     std::atomic<uint32> refs{1};Player engine;
@@ -58,13 +58,14 @@ struct Live final : IComponent, IAudioProcessor, IEditController, IMidiMapping {
     tresult PLUGIN_API setState(IBStream* stream)override{
         if(!stream)return kInvalidArgument;
         Saved state{};int32 n=0;stream->read(&state,sizeof(state),&n);
-        if(n!=sizeof(state)||state.signature!=format||state.version!=1)return kResultFalse;
+        if(n!=sizeof(state)||state.signature!=format||(state.version!=1 && state.version!=2))return kResultFalse;
+        if(state.version==1)state.values[Preset]=std::round(safe(state.values[Preset])*56.)/(Slots-1);
         for(int i=0;i<Count;i++)engine.params[i]=safe(state.values[i],defaults[i]);
         return kResultOk;
     }
     tresult PLUGIN_API getState(IBStream* stream)override{
         if(!stream)return kInvalidArgument;
-        Saved state{format,1,{}};
+        Saved state{format,2,{}};
         for(int i=0;i<Count;i++)state.values[i]=engine.params[i].load();
         int32 n=0;stream->write(&state,sizeof(state),&n);
         return n==sizeof(state)?kResultOk:kResultFalse;
@@ -221,7 +222,7 @@ struct Factory final:IPluginFactory2 {
     }
     tresult PLUGIN_API getClassInfo2(int32 i,PClassInfo2* p)override{
         if(i||!p)return kInvalidArgument;
-        *p=PClassInfo2(componentId,PClassInfo::kManyInstances,kVstAudioEffectClass,"Nacre Live",0,"Instrument|Sampler","Nacre","1.0.0",kVstVersionString);
+        *p=PClassInfo2(componentId,PClassInfo::kManyInstances,kVstAudioEffectClass,"Nacre Live",0,"Instrument|Sampler","Nacre","2.0.0",kVstVersionString);
         return kResultOk;
     }
     tresult PLUGIN_API createInstance(FIDString cid,FIDString iid,void** out)override{

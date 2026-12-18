@@ -1,36 +1,19 @@
-# ChiliChill《衡山路宛平路》
+# 衡山路宛平路
 
-音色重制版的器乐重演。98 BPM，4/4 拍，38 条音符轨，5,586 个音符。
+ChiliChill · 非官方器乐听写。98 BPM、4/4 拍。电贝司用低音提琴拨奏，清音左右声部用古典吉他，部分电钢用颤音琴。同步版前奏正拍约在 0.739 秒，网格版移至第二小节正拍以留出弱起。独立 MIDI 的贝司弯音范围为 ±12 半音，原卷帘包的范围为 ±4 半音，导入后请复核大滑音。
 
-[下载可编辑 FLP 整包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Nacre_MIDI.zip) · [Nacre 源工程](../../projects/衡山路宛平路%20·%20音色重制版.nacre) · [同步 MIDI](Hengshan_Sync.mid) · [网格 MIDI](Hengshan_Grid.mid)
+## 工程与音符
 
-使用 FL Studio 改谱时，请完整解压并打开 `Nacre_MIDI.flp`。324 个音符 Pattern 共用 38 份合成预听 WAV，时间轴与同步 MIDI 对齐。保留同目录下的 `Nacre.source.nacre` 便于导回 Nacre。
+**38 个音符通道，5,586 个音符。** 以下版本共用同一份谱面。通道数只统计 FL Channel Rack，钢琴卷帘的音符可以修改。轨名不保证与实际发声音色一致。
 
-## 分轨工程
+- [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/v2/Nacre_Live.zip) 有 38 个 Nacre Live 插件通道、0 个 WAV 通道。请先[构建插件及本地库](../../live/README.md)，再打开 `Nacre_Live.flp`。缺录音的槽位只能合成预览，详见[音色来源](../../docs/Soundbanks-and-Plugins.md)。
+- [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Nacre_MIDI.zip) 有 0 个插件通道、38 个单音占位 WAV。解压后打开 `Nacre_MIDI.flp` 只用于核对音高和节拍，制作前请换音源。
+- [网格](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/Hengshan_Grid.mid) · [同步](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/Hengshan_Sync.mid) · [Nacre 源工程](../../projects/衡山路宛平路%20·%20音色重制版.nacre) · [FL Studio 交换说明](../../docs/FL-Studio.md)
 
-[下载 29 条器乐与空间分轨、两份 FLP 和完整谱面](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/Hengshan_Band.zip) · [SHA-256](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/SHA256SUMS.txt)
+## 单独的 Pluck 演示
 
-把 ZIP 完整解压到单独的文件夹。保持各音频轨原电平，关闭自动拉伸与额外母带处理。
+[Pluck.zip](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Pluck.zip) 含 `Pluck_Sampler.flp`、SFZ 与 16 个合成单音。演示工程有 16 个 Sampler 通道、248 个音符、0 个 Live 插件。请单独解压使用。
 
-| 打开文件 | 用途 |
-| --- | --- |
-| `Hengshan_Band.flp` | 从零秒开始听 29 条已渲染的器乐分轨，可直接调整混音 |
-| `Hengshan_Edit.flp` | 同一组音频，下方附 38 条可编辑的谱轨，默认静音，时间轴对应 Grid MIDI |
+原作权利归相应权利人。音高、节奏和配器可能有误。文件回读无法验证各版本 FL Studio 的实际播放效果。
 
-想用自己的乐器重奏时，请先给谱轨指定音源，解除通道和片段静音，并把对应音频轨静音。编辑音符不会自动更新已经渲染的音频。两份 FLP 共用同一组音频。包内分轨表列出文件和声部。
-
-## 音频与小节怎么对齐
-
-同步版的前奏正拍在 0.739 秒。网格版把该拍放在第 2 小节第 1 拍，前四个 Pluck 弱起音从第 1 小节第 4 拍开始。网格 MIDI 与零秒伴奏一起用时，把音频整体后移约 1.710 秒。
-
-**贝司滑音**　在同步版 2:45.161 和 3:27.687 有两处较大的下滑。Nacre 及其卷帘包的弯音范围为正负 4 个半音。两份 MIDI 用正负 12 个半音保留完整贝司曲线，长笛和短笛采用正负 4 个半音。导入后请按通道确认范围。
-
-## Pluck 可演奏音色
-
-[下载 Pluck.zip](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Pluck.zip)。解压后用 FL Studio 打开 `Pluck_Sampler.flp`，或在支持 SFZ 的采样器中分别加载 Bounce、Lead、Chime。三组共 16 个本项目合成单音，分别对应弱起、主音与上方亮层。两个演示 Pattern 中间留有较长休止，可直接定位到第 35 小节。
-
-## 导入须知
-
-两份 MIDI 都保留节拍、音高、力度、时值和弯音。跨轨通道可能使用同一个编号，若宿主忽略 MIDI Port，请分轨指定乐器。MIDI 60 的八度显示随软件设置而异。
-
-本项目为非官方听写重演，原作归 ChiliChill 及相应权利人。已做逐轨比对和文件回读，未在 FL Studio 图形界面逐包试播。
+仅学习混音可查阅[已渲染的音频分轨](../../README.md#已渲染的音频分轨)。修改 MIDI 不会改变其中的音频。

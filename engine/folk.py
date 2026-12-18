@@ -46,6 +46,6 @@ def patches():
             rows.append(Region(f,gm,gm,gm,lo,hi,rotate=q.get('roundRobin',0),fixed=key!='tom'))
         if rows:yield Patch('ly-'+short,name,'打击','Virtuosity Drums' if art else 'VCSL','hit',0,rows)
 
-    if (LIB/'liyue-takes/origin.json').is_file():
-        from .concert import instruments
-        yield from instruments()
+    # VPO/VSCO combinations have no dependency on the FolkMusic takes.
+    from .concert import instruments
+    yield from instruments()

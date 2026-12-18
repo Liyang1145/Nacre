@@ -1,106 +1,95 @@
 # Nacre
 
-**面向 AI 理解与编曲操作、并专注高水准可视化展示的 Windows 本地音乐宿主；导出的 FLP 工程包与五线谱总谱方便人类直接打开编辑、看谱与排练。**
+Nacre 是 Windows 本地音乐宿主，可用 Python 或 AI 辅助编曲、编辑钢琴卷帘、展示工程并导出 MIDI 和 FLP。以下作品是非官方听写，含代奏和听辨判断，不能保证每个音符、奏法或音色与原曲一致。
 
-> **快速直达：** [五线谱总谱下载（5 首）](#五线谱总谱下载) · [FL Studio 工程与 MIDI 下载（8 首）](#fl-studio-工程与-midi-下载) · [新手怎么选文件？](#新手怎么选文件) · [从源码运行 Nacre](#本地运行) · [FL Studio 交换说明](docs/FL-Studio.md)
+**下载前请分清三类文件。**
 
-![花与剑的轮舞的小提琴连弓与钢琴卷帘](docs/arrangement.png)
+- **`FL-Studio/v2/Nacre_Live.zip` 是 100% MIDI + VST3 插件的实时工程。** 每个音符通道均由 Nacre Live 接收，零预渲染音频分轨、零占位 WAV。百分比仅指通道接法，音色与混音还需要自己配置。**旧路径 `FL-Studio/Nacre_Live.zip` 是插件与单音 WAV 混合包。**
+- **`Nacre_MIDI.zip` 是纯钢琴卷帘 MIDI 扒谱骨架（不含真实多力度音源）。** 包里附带的是单音占位预览 WAV，仅方便没装插件时核对音高和节拍，听起来远不如成品。想要真正好听且可编辑的音色，请在 FL Studio 里换成你自己的乐器插件（Kontakt / Keyscape / Ample Guitar 等），或使用本地 Nacre Live 插件方案。
+- **`Carlo_Band.zip` 和 `Hengshan_Band.zip` 仅供听分轨或学混音。** 发声的是已渲染音频，修改 MIDI 不会更新声音。下载链接只放在[页末](#已渲染的音频分轨)。
 
----
+受第三方许可和体积限制，仓库不含第三方商业采样、实录音色库、构建后的插件或混音链。请按[音色库与插件来源指南](docs/Soundbanks-and-Plugins.md)获取所需免费采样及可选免费 VST3，再按[本地构建说明](live/README.md)生成 `Nacre Live.vst3` 和相邻音色库。当前 [Releases](https://github.com/Liyang1145/Nacre/releases) 未提供插件二进制。缺少实录时，Live 建库会为相应槽位生成合成预览。
 
-## 新手怎么选文件
+[FL Studio 工程与 MIDI 下载](#fl-studio-工程与-midi-下载) · [五线谱总谱下载](#五线谱总谱下载) · [本地运行](#本地运行) · [FLP 交换说明](docs/FL-Studio.md)
 
-不知道该下哪一个？按你的用途直接选：
-
-| 你想做什么 | 推荐下载 | 打开方式 |
-| --- | --- | --- |
-| **看五线谱 / 打印 / iPad 读谱 / 改谱出分谱** | 下方 [五线谱总谱](#五线谱总谱下载) 的 **演奏版 PDF** 或 **一键谱包 ZIP** | 点击 PDF 可在线预览（右上角下载）；`.mscz` 用 MuseScore 4 打开，`.musicxml` 支持 Dorico / Sibelius / Finale |
-| **在 FL Studio 里看钢琴卷帘、扒谱、换自己的音源** | 下方 [FLP 表格](#fl-studio-工程与-midi-下载) 的 **卷帘 FLP 整包（`Nacre_MIDI.zip`）** | **完整解压到同一文件夹**后，双击打开 `Nacre_MIDI.flp`（自带预听 WAV，无需装插件） |
-| **直接听/混接近成品音色的多轨工程** | [带制作音色分轨 FLP](#流行摇滚与乐队向chilichill崩坏星穹铁道)（目前含《啊！美丽卡洛》《衡山路宛平路》） | 完整解压到独立文件夹，打开 `*_Band.flp` 听混音，或 `*_Edit.flp` 对照谱轨改谱 |
-| **导入 Cubase / Logic / Ableton / Studio One** | 对应作品的 **MIDI（`.mid`）** | 直接拖入任意宿主或制谱软件 |
-
----
-
-## 五线谱总谱下载
-
-全部 5 首 HOYO-MiX 管弦 / 民乐作品均提供**实音记谱（Concert Pitch）A3 五线谱**，已通过 MusicXML 4.0 Schema 校验与逐音高回读核验。
-- **看谱/打印推荐**：优先点 **演奏版 PDF**（隐藏空行、含排练路标与书签，点击可直接在线翻页预览，右上角下载保存）。
-- **一次全拿走**：点最右侧 **一键谱包 ZIP**，内含演奏版 PDF + MuseScore 4 (`.mscz`) + MusicXML 4.0 + 合排速查 PDF。
-
-| 作品 | 编制 / 规模 | 演奏版 PDF（推荐） | 全编总谱 PDF | 合排速查 | 可编辑制谱工程 | 一键打包 | 2K 读谱视频 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [**花与剑的轮舞**](examples/Rondeau/) `r22` | 苑迪萌 · 49 声部 / 29 页 | [预览 / 下载](examples/Rondeau/Score/Rondeau_Performance_Score.pdf) | [全编 PDF](examples/Rondeau/Score/Rondeau_Full_Score.pdf) | [速查 PDF](examples/Rondeau/Score/Rondeau_Rehearsal_Guide.pdf) | [MuseScore](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/Score/Rondeau_Performance_Score.mscz) · [MusicXML](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/Score/Rondeau_Performance_Score.musicxml) | [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/Score/Rondeau_Performance_Pack.zip) | [2K 视频](https://github.com/Liyang1145/Nacre/releases/download/score-videos-v1/Rondeau_r22_Performance_Score_2K.mp4) |
-| [**枫丹 Fontaine**](examples/Fontaine/) `v12` | 苑迪萌 · 42 声部 / 28 页 | [预览 / 下载](examples/Fontaine/Score/Fontaine_Performance_Score.pdf) | [全编 PDF](examples/Fontaine/Score/Fontaine_Full_Score.pdf) | [速查 PDF](examples/Fontaine/Score/Fontaine_Rehearsal_Guide.pdf) | [MuseScore](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/Score/Fontaine_Performance_Score.mscz) · [MusicXML](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/Score/Fontaine_Performance_Score.musicxml) | [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/Score/Fontaine_Performance_Pack.zip) | [2K 视频](https://github.com/Liyang1145/Nacre/releases/download/score-videos-v1/Fontaine_v12_Performance_Score_2K.mp4) |
-| [**纳塔 Natlan**](examples/Natlan/) `v3` | 苑迪萌 · 55 声部 / 34 页 | [预览 / 下载](examples/Natlan/Score/Natlan_Performance_Score.pdf) | [全编 PDF](examples/Natlan/Score/Natlan_Full_Score.pdf) | [速查 PDF](examples/Natlan/Score/Natlan_Rehearsal_Guide.pdf) | [MuseScore](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/Score/Natlan_Performance_Score.mscz) · [MusicXML](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/Score/Natlan_Performance_Score.musicxml) | [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/Score/Natlan_Performance_Pack.zip) | — |
-| [**须弥 Sumeru**](examples/Sumeru/) `v2.7` | 陈致逸 · 59 声部 / 32 页 | [预览 / 下载](examples/Sumeru/Score/Sumeru_Performance_Score.pdf) | [全编 PDF](examples/Sumeru/Score/Sumeru_Full_Score.pdf) | [速查 PDF](examples/Sumeru/Score/Sumeru_Rehearsal_Guide.pdf) | [MuseScore](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Score.mscz) · [MusicXML](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Score.musicxml) | [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Pack.zip) | — |
-| [**璃月 Liyue**](examples/Liyue/) `v5.1` | 陈致逸 · 51 声部 / 33 页 | [预览 / 下载](examples/Liyue/Score/Liyue_Performance_Score.pdf) | [全编 PDF](examples/Liyue/Score/Liyue_Full_Score.pdf) | [速查 PDF](examples/Liyue/Score/Liyue_Rehearsal_Guide.pdf) | [MuseScore](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/Score/Liyue_Performance_Score.mscz) · [MusicXML](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/Score/Liyue_Performance_Score.musicxml) | [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/Score/Liyue_Performance_Pack.zip) | — |
-
-> 需要全编总谱（未隐藏空行）的 `.mscz` / `.musicxml` 文件，可点每首作品名称进入对应目录查看。
-
----
+![花与剑的轮舞的编曲与钢琴卷帘](docs/arrangement.png)
 
 ## FL Studio 工程与 MIDI 下载
 
-> **打开 FLP 前必看（3 步）：**
-> 1. 下载 ZIP 后请**完整解压到同一文件夹**，不要在压缩包预览窗口里直接双击 `.flp`（配套 WAV 必须和 `.flp` 在一起）。
-> 2. 用 **FL Studio 20 及以上版本** 打开里面的 `Nacre_MIDI.flp`（分轨包请打开 `*_Band.flp` 或 `*_Edit.flp`）。
-> 3. **关于音色**：轻量卷帘包内置按根音生成的合成预听 WAV，方便快速听音高、看卷帘和替换成你自己的音源；正式重演使用的多力度采样库与第三方插件需自行配置。
+> **要 100% MIDI + 插件、零 WAV，请选 v2 全插件并先安装本地 Live 和音色库。** 这只保证音符驱动插件。缺少对应录音会听到合成预览，[音色来源和缺项检查](docs/Soundbanks-and-Plugins.md)列出了配置条件。
+> **卷帘骨架是纯钢琴卷帘 MIDI 扒谱骨架（不含真实多力度音源）。** 每通道只有一个单音占位 WAV，仅核对音高与节拍，制作时请换乐器。Band 音频分轨不能跟随改谱。
 
-### 流行摇滚与乐队向（ChiliChill、崩坏：星穹铁道）
+完整解压到各自的文件夹。v2 打开 `Nacre_Live.flp`，骨架打开 `Nacre_MIDI.flp`。表中数字为 FLP 的乐器通道数和音符数。v2 的插件数等于通道数，骨架的单音 WAV 数等于通道数。点击作品名可查看代奏、版本与局限。
 
-| 作品 | 轨数 / 音符 | 带制作音色分轨 FLP（听混音推荐） | 轻量卷帘 FLP（改谱推荐） | MIDI 直下 | 说明与源工程 |
-| --- | ---: | --- | --- | --- | --- |
-| [**啊！美丽卡洛**](examples/Carlo/)<br>ChiliChill | 28 轨 / 6,110 音 | [**30 分轨 FLP 包**](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/Carlo_Band.zip) | [**卷帘整包 ZIP**](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/FL-Studio/Nacre_MIDI.zip) | [同步](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/Carlo_Sync.mid) · [网格](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/Carlo_Grid.mid) | [工程说明](examples/Carlo/) · [.nacre](projects/啊！美丽卡洛%20·%20原曲还原版.nacre) |
-| [**衡山路宛平路**](examples/Hengshan/)<br>ChiliChill · 音色重制版 | 38 轨 / 5,586 音 | [**29 分轨 FLP 包**](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/Hengshan_Band.zip)<br>[Pluck 演奏音色](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Pluck.zip) | [**卷帘整包 ZIP**](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Nacre_MIDI.zip) | [同步](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/Hengshan_Sync.mid) · [网格](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/Hengshan_Grid.mid) | [工程说明](examples/Hengshan/) · [.nacre](projects/衡山路宛平路%20·%20音色重制版.nacre) |
-| [**希望有羽毛和翅膀**](examples/HopeFeathers/)<br>崩坏：星穹铁道 · v10 | 34 轨 / 9,287 音 | — | [**卷帘整包 ZIP**](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/HopeFeathers/FL-Studio/Nacre_MIDI.zip) | [伴奏](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/HopeFeathers/HopeFeathers_Backing.mid) · [主旋律](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/HopeFeathers/HopeFeathers_Lead.mid) | [v10 说明](examples/HopeFeathers/) · [.nacre](projects/希望有羽毛和翅膀%20·%20独立重演_v10.nacre) |
+| 作品 | 实时工程 | 通道 | 音符 | 单音占位 | 标准 MIDI | Nacre |
+| --- | --- | --- | --- | --- | --- | --- |
+| [希望有羽毛和翅膀](examples/HopeFeathers/) v10 | [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/HopeFeathers/FL-Studio/v2/Nacre_Live.zip) | 34 | 9,287 | [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/HopeFeathers/FL-Studio/Nacre_MIDI.zip) | [伴奏](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/HopeFeathers/HopeFeathers_Backing.mid) · [含主旋律全曲](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/HopeFeathers/HopeFeathers_Lead.mid) | [源工程](projects/希望有羽毛和翅膀%20·%20独立重演_v10.nacre) |
+| [啊！美丽卡洛](examples/Carlo/) | [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/FL-Studio/v2/Nacre_Live.zip) | 28 | 6,110 | [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/FL-Studio/Nacre_MIDI.zip) | [网格](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/Carlo_Grid.mid) · [同步](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/Carlo_Sync.mid) | [源工程](projects/啊！美丽卡洛%20·%20原曲还原版.nacre) |
+| [衡山路宛平路](examples/Hengshan/) | [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/v2/Nacre_Live.zip) | 38 | 5,586 | [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/FL-Studio/Nacre_MIDI.zip) | [网格](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/Hengshan_Grid.mid) · [同步](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Hengshan/Hengshan_Sync.mid) | [源工程](projects/衡山路宛平路%20·%20音色重制版.nacre) |
+| [花与剑的轮舞](examples/Rondeau/) r22 | [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/v2/Nacre_Live.zip) | 96 | 9,333 | [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_MIDI.zip) | [MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/Rondeau.mid) | [源工程](projects/花与剑的轮舞%20·%20r22.nacre) |
+| [枫丹](examples/Fontaine/) v12 | [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/FL-Studio/v2/Nacre_Live.zip) | 63 | 8,309 | [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/FL-Studio/Nacre_MIDI.zip) | [MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/Fontaine.mid) | [源工程](projects/枫丹%20·%20第十二版.nacre) |
+| [纳塔](examples/Natlan/) v3 | [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/FL-Studio/v2/Nacre_Live.zip) | 76 | 7,568 | [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/FL-Studio/Nacre_MIDI.zip) | [MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/Natlan.mid) | [源工程](projects/纳塔%20Natlan%20·%20v3.nacre) |
+| [须弥](examples/Sumeru/) v2.7 | [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/v2/Nacre_Live.zip) | 61 | 7,339 | [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_MIDI.zip) | [MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Sumeru.mid) | [源工程](projects/须弥%20Sumeru%20·%20v2.7.nacre) |
+| [璃月](examples/Liyue/) v5.1 | [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/FL-Studio/v2/Nacre_Live.zip) | 67 | 9,273 | [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/FL-Studio/Nacre_MIDI.zip) | [MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/Liyue.mid) | [源工程](projects/璃月%20Liyue%20v5.1.nacre) |
 
-> 两份分轨 FLP 包均已移除原唱和人声效果轨，包内同时含分轨混音（`*_Band.flp`）与带静音谱轨的可编辑工程（`*_Edit.flp`），校验值见 [SHA256SUMS.txt](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/SHA256SUMS.txt)。
+《希望有羽毛和翅膀》的 v2 仅更新插件接法，听写仍为早期 v10。两首 ChiliChill 作品及这份 v10 的电吉他、贝斯等轨有古典吉他或低音提琴代奏。插件版不包含原制作的吉他音箱、效果链或人声。
 
-### 交响管弦与民乐向（原神 HOYO-MiX）
+<details>
+<summary>旧 Live 混合包，仅用于原工程兼容</summary>
 
-| 作品 | 轨数 / 音符 | 轻量卷帘 FLP（开箱即用，推荐） | Nacre Live 插件版 FLP（进阶） | MIDI 直下 | 说明与源工程 |
-| --- | ---: | --- | --- | --- | --- |
-| [**花与剑的轮舞**](examples/Rondeau/) `r22` | 96 轨 / 9,333 音 | [**卷帘整包（96 WAV）**](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_MIDI.zip) | [54 轨插件版](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_Live.zip) | [下载 MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/Rondeau.mid) | [工程说明](examples/Rondeau/) · [.nacre](projects/花与剑的轮舞%20·%20r22.nacre) |
-| [**枫丹 Fontaine**](examples/Fontaine/) `v12` | 63 轨 / 8,309 音 | [**卷帘整包（63 WAV）**](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/FL-Studio/Nacre_MIDI.zip) | [32 轨插件版](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/FL-Studio/Nacre_Live.zip) | [下载 MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/Fontaine.mid) | [工程说明](examples/Fontaine/) · [.nacre](projects/枫丹%20·%20第十二版.nacre) |
-| [**纳塔 Natlan**](examples/Natlan/) `v3` | 76 轨 / 7,568 音 | [**卷帘整包（76 WAV）**](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/FL-Studio/Nacre_MIDI.zip) | [31 轨插件版](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/FL-Studio/Nacre_Live.zip) | [下载 MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/Natlan.mid) | [工程说明](examples/Natlan/) · [.nacre](projects/纳塔%20Natlan%20·%20v3.nacre) |
-| [**须弥 Sumeru**](examples/Sumeru/) `v2.7` | 61 轨 / 7,339 音 | [**卷帘整包（61 WAV）**](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_MIDI.zip) | [55 轨插件版](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_Live.zip) | [下载 MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Sumeru.mid) | [工程说明](examples/Sumeru/) · [.nacre](projects/须弥%20Sumeru%20·%20v2.7.nacre) |
-| [**璃月 Liyue**](examples/Liyue/) `v5.1` | 67 轨 / 9,273 音 | [**卷帘整包（67 WAV）**](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/FL-Studio/Nacre_MIDI.zip) | [30 轨插件版](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/FL-Studio/Nacre_Live.zip) | [下载 MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/Liyue.mid) | [工程说明](examples/Liyue/) · [.nacre](projects/璃月%20Liyue%20v5.1.nacre) |
+下表两列相加为乐器通道总数。WAV 是由卷帘触发的单音占位采样。旧包不满足全插件要求。
 
-- **插件版提示**：`Nacre Live 插件版` 依赖 [Nacre Live 乐器](live/README.md)。如果你还没有装插件，请直接下载左侧的 **轻量卷帘 FLP**。
-- **原创示范工程**：仓库还包含两份原创 Nacre 工程 [潮汐邮局](projects/潮汐邮局.nacre) 与 [潮汐邮局 · 音乐会版](projects/潮汐邮局%20·%20音乐会版.nacre)，编曲代码可对照 [主题写作](tools/tide.py) 与 [乐队展开](tools/concert.py)。
-- **版权与版本说明**：《啊！美丽卡洛》《衡山路宛平路》为 ChiliChill 作品的非官方器乐重演；其余六首为 HOYO-MiX 作品的非官方听写与重演（《花与剑的轮舞》《枫丹》《纳塔》作曲苑迪萌，《须弥》《璃月》作曲陈致逸，《希望有羽毛和翅膀》出自《崩坏：星穹铁道》）。工程中的音符、八度、音色与演奏法含听写判断；本仓库不含原曲录音、分离人声或第三方改编谱。
+| 作品 | 旧版 | Live 插件 | 单音 WAV |
+| --- | --- | --- | --- |
+| [花与剑的轮舞](examples/Rondeau/) r22 | [旧混合包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_Live.zip) | 54 | 42 |
+| [枫丹](examples/Fontaine/) v12 | [旧混合包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/FL-Studio/Nacre_Live.zip) | 32 | 31 |
+| [纳塔](examples/Natlan/) v3 | [旧混合包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/FL-Studio/Nacre_Live.zip) | 31 | 45 |
+| [须弥](examples/Sumeru/) v2.7 | [旧混合包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_Live.zip) | 55 | 6 |
+| [璃月](examples/Liyue/) v5.1 | [旧混合包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/FL-Studio/Nacre_Live.zip) | 30 | 37 |
 
----
+</details>
+
+## 五线谱总谱下载
+
+演奏谱包内有演奏版 PDF、MuseScore 工程、MusicXML 和合排速查 PDF。点击作品名还可下载全编制谱文件。声部数取 MusicXML 的 part 数，页数取演奏版 PDF。
+
+| 作品 | 声部 | 页数 | 演奏 PDF | 全编 PDF | 合排 | 制谱与 PDF | 读谱视频 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [花与剑的轮舞](examples/Rondeau/) r22 | 49 | 29 | [演奏版](examples/Rondeau/Score/Rondeau_Performance_Score.pdf) | [全编](examples/Rondeau/Score/Rondeau_Full_Score.pdf) | [速查](examples/Rondeau/Score/Rondeau_Rehearsal_Guide.pdf) | [谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/Score/Rondeau_Performance_Pack.zip) | [视频](https://github.com/Liyang1145/Nacre/releases/download/score-videos-v1/Rondeau_r22_Performance_Score_2K.mp4) |
+| [枫丹](examples/Fontaine/) v12 | 42 | 28 | [演奏版](examples/Fontaine/Score/Fontaine_Performance_Score.pdf) | [全编](examples/Fontaine/Score/Fontaine_Full_Score.pdf) | [速查](examples/Fontaine/Score/Fontaine_Rehearsal_Guide.pdf) | [谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Fontaine/Score/Fontaine_Performance_Pack.zip) | [视频](https://github.com/Liyang1145/Nacre/releases/download/score-videos-v1/Fontaine_v12_Performance_Score_2K.mp4) |
+| [纳塔](examples/Natlan/) v3 | 55 | 34 | [演奏版](examples/Natlan/Score/Natlan_Performance_Score.pdf) | [全编](examples/Natlan/Score/Natlan_Full_Score.pdf) | [速查](examples/Natlan/Score/Natlan_Rehearsal_Guide.pdf) | [谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Natlan/Score/Natlan_Performance_Pack.zip) | — |
+| [须弥](examples/Sumeru/) v2.7 | 59 | 32 | [演奏版](examples/Sumeru/Score/Sumeru_Performance_Score.pdf) | [全编](examples/Sumeru/Score/Sumeru_Full_Score.pdf) | [速查](examples/Sumeru/Score/Sumeru_Rehearsal_Guide.pdf) | [谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Pack.zip) | — |
+| [璃月](examples/Liyue/) v5.1 | 51 | 33 | [演奏版](examples/Liyue/Score/Liyue_Performance_Score.pdf) | [全编](examples/Liyue/Score/Liyue_Full_Score.pdf) | [速查](examples/Liyue/Score/Liyue_Rehearsal_Guide.pdf) | [谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Liyue/Score/Liyue_Performance_Pack.zip) | — |
 
 ## 本地运行
 
-如果你想打开 `.nacre` 源工程、使用钢琴卷帘或自行导出音频 / FLP，可在 Windows x64 + Python 3.12 环境下从源码运行：
+在 Windows x64 和 Python 3.12 下从仓库根目录运行以下命令。
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\.venv\Scripts\python.exe -B tools\check_soundbanks.py
 .\.venv\Scripts\python.exe -m tools.browser
 ```
 
-浏览器会自动打开本地工作站（以后也可直接双击 `Nacre.cmd`）。左上角工程菜单选择作品，空格播放/暂停，双击片段进入钢琴卷帘，`Ctrl+E` 导出；关闭服务请回到命令行窗口按 `Ctrl+C`。
+项目菜单可打开 [Nacre 工程](projects/)，双击片段进入卷帘。缺少录音时宿主使用[程序合成预览](engine/preview.py)。导出新的 FLP 需要本机 FL Studio 模板。详见[安装与素材](docs/Setup.md)和[交换限制](docs/FL-Studio.md)。
 
-首次运行无需先下载音源库：缺少录音的音色会显示为合成预览，缺少外部混响时自动回退到合成空间；未安装 MusicRNN 权重时可正常打开、播放、编辑与导出已有工程（仅旋律生成功能需另装模型）。
+[潮汐邮局](projects/潮汐邮局.nacre)与[音乐会版](projects/潮汐邮局%20·%20音乐会版.nacre)为原创示例，可对照[主题写作](tools/tide.py)与[编曲脚本](tools/concert.py)。其余作品原作权利归 ChiliChill、HOYO-MiX 及相应权利人。提供文件不代表已取得再发行或商用许可。
 
-![Nacre 混音器与编曲窗口](docs/mixer.png)
+![混音器与编曲窗口](docs/mixer.png)
 
-## 仓库结构
+## 文件核对
 
-| 目录 | 主要内容 |
-| --- | --- |
-| [engine](engine/) | 工程格式、演奏法、音色分区、MIDI、FLP、混响与音频渲染 |
-| [studio](studio/) | 编曲时间线、钢琴卷帘、混音器与浏览器播放 |
-| [desktop](desktop/) | Windows WebView2 桌面壳源码 |
-| [live](live/) | VST3 乐器、面板、音色库构建和预设工具 |
-| [projects](projects/) 与 [examples](examples/) | Nacre 源工程、五线谱、MIDI、FLP 下载包和 [归档校验清单](examples/archives.json) |
-| [tools](tools/) | 启动、构建、音源整理与原创编曲脚本 |
+可运行 `python -B -m tools.audit_public` 与 `python -B -m pytest -q` 核对[归档清单](examples/archives.json)、谱面和站内链接。回读与插件测试不等于在 FL Studio 图形界面逐首试播。新旧版本请分别解压，避免同名文件覆盖。
 
-## 核验与文档
+## 已渲染的音频分轨
 
-安装依赖后可运行 `.\.venv\Scripts\python.exe -m pytest -q`，默认测试覆盖无音源启动、试听、MIDI 和卷帘 ZIP 的解析与音符回读。FLP 以 FL Studio 20 的结构为目标，回读测试无法代替各版本 FL Studio 中的实际加载与试听。
+<details>
+<summary>🔴 仅用于学混音或听分轨，改 MIDI 不会更新音频</summary>
 
-[运行与素材说明](docs/Setup.md) · [工程交换和版本限制](docs/FL-Studio.md)
+> [!CAUTION]
+> **这是已经渲染定稿的纯音频分轨（仅用于学混音/听分轨，改 MIDI 音符不会改变已渲染的音频，不是 MIDI + 插件可编辑工程）。** 《卡洛》有 30 条 FLAC，《衡山》有 28 条 FLAC 和 1 条 WAV。`*_Band.flp` 播放分轨，`*_Edit.flp` 另列默认静音的谱轨。
+
+[Carlo_Band.zip](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/Carlo_Band.zip) · [Hengshan_Band.zip](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/Hengshan_Band.zip) · [SHA-256](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/SHA256SUMS.txt)
+
+</details>

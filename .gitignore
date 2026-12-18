@@ -15,6 +15,7 @@ exports/
 runtime/
 upstream/
 live/bin/
+music/piano/
 Nacre.exe
 .DS_Store
 Thumbs.db
@@ -28,6 +29,7 @@ Thumbs.db
 *.pem
 *.zip
 !examples/*/FL-Studio/*.zip
+!examples/*/FL-Studio/v2/Nacre_Live.zip
 !examples/*/Score/*.zip
 projects/*
 !projects/花与剑的轮舞 · r22.nacre

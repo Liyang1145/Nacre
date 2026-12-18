@@ -82,7 +82,7 @@ struct Panel final:IPlugView {
             stroke(dc,22+i*4,26-h/2,22+i*4,27+h/2,2,i==3?copper:mint);
         }
         text(dc,60,7,88,37,L"Nacre",3,white);text(dc,144,10,64,32,L"L I V E",4,mint);
-        text(dc,363,7,299,36,L"ORCHESTRA    /    57 PARTS     ·     1.0",4,grey,DT_RIGHT);
+        text(dc,363,7,299,36,L"NACRE    /    144 PARTS     ·     2.0",4,grey,DT_RIGHT);
         fill(dc,19,54,644,78,panel);
         auto& p=fx->engine;int selected=p.slot();
         if(selected!=oldPart&&p.bank.valid){
@@ -146,15 +146,16 @@ struct Panel final:IPlugView {
     }
     void select(int i){
         if(fx->handler)fx->handler->beginEdit(Preset);
-        send(Preset,((i+Slots)%Slots)/56.);
+        send(Preset,double((i+Slots)%Slots)/(Slots-1));
         if(fx->handler)fx->handler->endEdit(Preset);
     }
     void choose(){
         if(!fx->engine.bank.valid)return;
         auto root=CreatePopupMenu();wchar_t t[92];
-        constexpr int from[]={0,10,16,22,32,40,51,57};
-        const wchar_t* group[]={L"木管与气鸣",L"铜管",L"竖琴与弹拨",L"弦乐长奏",L"弦乐分弓与拨奏",L"打击乐",L"独奏与色彩"};
-        for(int j=0;j<7;j++){
+        constexpr int from[]={0,10,16,22,32,40,51,57,60,86,103,120,123,129,137,Slots};
+        const wchar_t* group[]={L"木管与气鸣",L"铜管",L"竖琴与弹拨",L"弦乐长奏",L"弦乐分弓与拨奏",L"打击乐",L"独奏与色彩",
+            L"合唱",L"弦乐 II",L"打击乐 II",L"木管 II",L"竖琴",L"色彩",L"铜管 II",L"键盘"};
+        for(int j=0;j<int(std::size(group));j++){
             auto sub=CreatePopupMenu();
             for(int i=from[j];i<from[j+1];i++){
                 swprintf(t,92,L"%02d   %ls",i+1,fx->engine.bank.parts[i].title);

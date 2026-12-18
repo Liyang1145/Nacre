@@ -1,32 +1,15 @@
-# ChiliChill《啊！美丽卡洛》
+# 啊！美丽卡洛
 
-原曲还原版的器乐重演。108 BPM，4/4 拍，28 条音符轨，6,110 个音符。
+ChiliChill · 非官方器乐听写。108 BPM、4/4 拍。清音电吉他由古典吉他代奏，部分电贝司用低音提琴拨奏，高音滑奏用直笛模拟。同步版前奏正拍约在 0.133 秒，网格版移至第一小节正拍。导入后核对滑音和 MIDI 端口。
 
-[下载可编辑 FLP 整包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/FL-Studio/Nacre_MIDI.zip) · [Nacre 源工程](../../projects/啊！美丽卡洛%20·%20原曲还原版.nacre) · [同步 MIDI](Carlo_Sync.mid) · [网格 MIDI](Carlo_Grid.mid)
+## 工程与音符
 
-使用 FL Studio 改谱时，请完整解压并打开 `Nacre_MIDI.flp`。363 个音符 Pattern 共用 28 份合成预听 WAV，时间轴与同步 MIDI 对齐。保留同目录下的 `Nacre.source.nacre` 便于导回 Nacre。
+**28 个音符通道，6,110 个音符。** 以下版本共用同一份谱面。通道数只统计 FL Channel Rack，钢琴卷帘的音符可以修改。轨名不保证与实际发声音色一致。
 
-## 分轨工程
+- [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/FL-Studio/v2/Nacre_Live.zip) 有 28 个 Nacre Live 插件通道、0 个 WAV 通道。请先[构建插件及本地库](../../live/README.md)，再打开 `Nacre_Live.flp`。缺录音的槽位只能合成预览，详见[音色来源](../../docs/Soundbanks-and-Plugins.md)。
+- [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/FL-Studio/Nacre_MIDI.zip) 有 0 个插件通道、28 个单音占位 WAV。解压后打开 `Nacre_MIDI.flp` 只用于核对音高和节拍，制作前请换音源。
+- [网格](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/Carlo_Grid.mid) · [同步](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Carlo/Carlo_Sync.mid) · [Nacre 源工程](../../projects/啊！美丽卡洛%20·%20原曲还原版.nacre) · [FL Studio 交换说明](../../docs/FL-Studio.md)
 
-[下载 30 条器乐与空间分轨、两份 FLP 和完整谱面](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/Carlo_Band.zip) · [SHA-256](https://github.com/Liyang1145/Nacre/releases/download/chili-replays-v1/SHA256SUMS.txt)
+原作权利归相应权利人。音高、节奏和配器可能有误。文件回读无法验证各版本 FL Studio 的实际播放效果。
 
-把 ZIP 完整解压到单独的文件夹。保持各音频轨原电平，关闭自动拉伸与额外母带处理。
-
-| 打开文件 | 用途 |
-| --- | --- |
-| `Carlo_Band.flp` | 从零秒开始听 30 条已渲染的器乐分轨，可直接调整混音 |
-| `Carlo_Edit.flp` | 同一组音频，下方附 28 条可编辑的谱轨，默认静音，时间轴对应 Sync MIDI |
-
-想用自己的乐器重奏时，请先给谱轨指定音源，解除通道和片段静音，并把对应音频轨静音。编辑音符不会自动更新已经渲染的音频。两份 FLP 共用同一组音频。包内分轨表列出文件和声部。
-
-## 音频与小节怎么对齐
-
-同步版的前奏正拍在 0.133333 秒。网格版将它放到第 1 小节第 1 拍。将网格 MIDI 与零秒开始的伴奏叠放时，整体后移约 133 毫秒。吉他等带弯音的音轨按正负 4 个半音读取。
-
-高音滑奏由口哨音色代奏，部分闷弦与打击是听写判断。原唱及其空间轨均未收录。
-
-## 导入须知
-
-两份 MIDI 都保留节拍、音高、力度、时值和弯音。跨轨通道可能使用同一个编号，若宿主忽略 MIDI Port，请分轨指定乐器。MIDI 60 的八度显示随软件设置而异。
-
-本项目为非官方听写重演，原作归 ChiliChill 及相应权利人。已做逐轨比对和文件回读，未在 FL Studio 图形界面逐包试播。
+仅学习混音可查阅[已渲染的音频分轨](../../README.md#已渲染的音频分轨)。修改 MIDI 不会改变其中的音频。

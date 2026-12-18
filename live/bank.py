@@ -9,6 +9,7 @@ import struct,sys,os,hashlib,json,math
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from engine.bank import lookup
+from engine.fl_live import SLOT_COUNTS
 from contextlib import ExitStack
 from engine.voices import load_audio,tuned
 from engine import RATE,LIB
@@ -20,7 +21,9 @@ assert (HEAD.size,PART.size,ZONE.size)==(32,160,48)
 folder=ROOT/'live/bin'
 
 SLOTS=Path(__file__).with_name('slots.json')
-STYLES={'sustain':1,'pluck':2,'hit':3,'fx':4,'short':5}
+# The player treats 3 and 4 as one-shots. Pianos must react to key-up
+# and damper events without looping the decaying tail like bowed strings.
+STYLES={'sustain':1,'pluck':2,'hit':3,'bell':3,'fx':4,'short':5,'piano':6}
 
 
 def pcm(path,style):
@@ -39,7 +42,7 @@ def pcm(path,style):
         k=np.max(np.abs(y[:n]),axis=1)
         active=np.flatnonzero(k>=k.max()*.18)
         if len(active):y=y[max(0,int(active[0])-140):]
-    limit={1:2.35,2:2.70,3:3.85,4:6.35,5:1.3}[style]
+    limit={1:2.35,2:2.70,3:3.85,4:6.35,5:1.3,6:7.5}[style]
     y=y[:round(limit*RATE)]
     if len(y)<320:raise ValueError(str(path))
     start=end=0
@@ -67,8 +70,8 @@ def pcm(path,style):
 
 def read_slots():
     rows=json.loads(SLOTS.read_bytes())
-    if not isinstance(rows,list) or len(rows)!=57:
-        raise ValueError('Nacre Live 需要 57 个槽位')
+    if not isinstance(rows,list) or len(rows)!=SLOT_COUNTS[2]:
+        raise ValueError('Nacre Live 需要 144 个槽位')
     for i,row in enumerate(rows,1):
         if (not isinstance(row,dict) or set(row)!={'slot','id','name','patch'}
                 or row['slot']!=i or not all(isinstance(row[k],str) and row[k] and '\0' not in row[k]
@@ -76,7 +79,7 @@ def read_slots():
                 or len(row['name'].encode('utf-16-le'))>94
                 or len(row['patch'].encode('ascii'))>47):
             raise ValueError(f'无效的 Live 槽位 {i}')
-    if len({row['id'] for row in rows})!=57:
+    if len({row['id'] for row in rows})!=len(rows):
         raise ValueError('Live 槽位 ID 重复')
     return rows
 
@@ -132,6 +135,9 @@ def make():
     if any(p.exists() for p in (dst,manifest)):
         raise FileExistsError('请先另存已有的 NacreLive.ncb 和 bank.json')
     rows=read_slots()
+    missing=[r['patch'] for r in rows if getattr(lookup(r['patch']),'preview',False)]
+    if missing:
+        print('注意，以下槽位只能合成预览，缺少实录映射：',', '.join(missing),flush=True)
     folder.mkdir(parents=True,exist_ok=True)
     # Exclusive creation also protects concurrent runs. Remove only files we created.
     with ExitStack() as rollback:

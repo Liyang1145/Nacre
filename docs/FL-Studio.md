@@ -1,38 +1,32 @@
-# 在 Nacre 与 FL Studio 之间接力改谱
+# 在 FL Studio 中编辑 Nacre 谱面
 
-## 第一次打开
+在[下载表](../README.md#fl-studio-工程与-midi-下载)选作品。先确认文件夹路径，同名的 Live 压缩包有两代。每份 ZIP 单独完整解压，保留旁边的 `Nacre.source.nacre` 作为导回 Nacre 的快照。
 
-1. [下载《花与剑的轮舞》FLP 整包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Rondeau/FL-Studio/Nacre_MIDI.zip)，或在 [作品表](../README.md#作品工程) 选择另一首。
-2. 用 FL Studio 打开 ZIP。如果选择解压，请完整解到一个目录，保持所有文件名不变。打开 `Nacre_MIDI.flp`。
-3. 在 Playlist 中选择对应乐器的 Pattern，打开钢琴卷帘进行编辑。第一个小节用于预备。《花与剑的轮舞》从工程第 50 小节开始的四小节可查看两轨小提琴连续跑动。
-4. 另存工作副本。需要带回 Nacre 时使用导入功能，优先用保留工程快照的 ZIP。首次交换后请核对提示里的声部、音符和速度。
+| 下载路径 | 打开文件 | 改音符后会发生什么 |
+| --- | --- | --- |
+| `FL-Studio/v2/Nacre_Live.zip` | `Nacre_Live.flp` | 100% MIDI + VST3，每通道一个 Nacre Live，零 WAV。安装并正确加载后，插件按卷帘重新演奏 |
+| `FL-Studio/Nacre_MIDI.zip` | `Nacre_MIDI.flp` | 纯钢琴卷帘 MIDI 扒谱骨架（不含真实多力度音源）。每通道一个合成单音 WAV 随音高移调，仅核对音高和节拍 |
+| `FL-Studio/Nacre_Live.zip` | `Nacre_Live.flp` | 旧混合版，只有[部分通道](../live/README.md#通道核对)由插件演奏，其余使用单音 WAV |
 
-| 包内文件 | 用途 |
-| --- | --- |
-| `Nacre_MIDI.flp` | 轨道、Pattern、钢琴卷帘、速度及控制事件 |
-| `NM_*.wav` | 每轨独立的合成预听采样。请按声部换成自己的音源 |
-| `Nacre.source.nacre` | Nacre 项目快照，用于恢复音色标识、轨道对应和表情数据 |
+**以上包都没有整轨音频。** [Band 分轨](../README.md#已渲染的音频分轨)另供学混音，发声的是已渲染音频，即使在 `*_Edit.flp` 中改了静音的谱轨也不会重新演奏。需要独立标准 MIDI 时，请下载作品目录的 `.mid`。
 
-`Nacre_Live.zip` 使用 [Nacre Live](../live/README.md) 的插件实例，余下轨道使用合成预听。须弥的 Live 包所有通道均由插件发声，所以该包没有 WAV。两种 ZIP 均为音符可编辑的工程。标准 MIDI 另列在各作品目录。
+## 改谱和换音源
 
-## 从 Nacre 导出
+1. 使用 v2 前先按[插件构建说明](../live/README.md)安装插件和音色库。仅下载 ZIP 不会安装插件。先看 `bank.json` 的 `preview_slots`。若有合成预览，请参照[素材表](Soundbanks-and-Plugins.md)排查缺项。
+2. 在 Playlist 选择乐器 Pattern，打开 Piano Roll。单独播放一轨，改一个音，确认实际发声的通道、音高和节拍。看见插件名称不代表实录已加载。合成预览、只含一个力度层的音色和真实多力度采样听起来会有明显差异。
+3. 做自己的编曲时可以用已获许可的 Kontakt、Keyscape、Ample Guitar 等替换发声通道。替换后核对八度、鼓键位、弯音范围、表情和音量。FLP 未打包源宿主的全部演奏逻辑、混响、插入效果或母带链。每次另存为副本。
 
-Ctrl+E 可导出 MIDI、FL 可编辑工程或 Live 工程。直接读写 MIDI 以及解析已有 FLP 可以在未安装 FL 的机器上使用。生成新的 FLP 需要自己安装的 FL Studio 20 的单通道空白工程。源码没有附带厂商模板、安装程序或插件。
+## 本地导出与写回
 
-在默认安装位置没有识别到模板时，可在打开 Nacre 前指定路径。
+Nacre 的导出菜单可生成标准 MIDI 和 FLP。生成新 FLP 需要自备 FL Studio 20 的单 Sampler 空白模板。可设置 `NACRE_FL_HOME` 指向安装根目录，或在启动前指定模板文件。
 
 ```powershell
 $env:NACRE_FL_TEMPLATE = 'E:\MyTemplates\Empty.flp'
 .\.venv\Scripts\python.exe -m tools.browser
 ```
 
-也可用 `NACRE_FL_HOME` 指向 FL Studio 安装根目录。模板应只含一个 Sampler，去掉个人说明、音频、外部插件和自定义资源。对新导出的工程再次分享前请检查包内文件。
+源工程包含外部音频、第三方 VST 或库里没有的音色时，普通导出**不保证全插件**。未覆盖的音色可能写成预听 WAV，外部 VST 需要重新指定。分享前应检查采样来源和许可。仓库 v2 包通过[专用转换工具](../tools/build_live_examples.py)逐通道匹配现有卷帘，任何缺失的槽位都会阻止生成。
 
-## 写回与兼容性
+导回时优先使用保留快照的 ZIP。保留工程关联和本机缓存，可以用“写回 FLP 副本”更新可识别的音符。两个程序通过文件交换。替换插件、重排通道、复制 Pattern 或增加自动化后，请先验证短段再继续。FL Studio 20 是目标文件结构，其他版本兼容性及逐曲 GUI 另存尚未验证。
 
-导入 FLP 后，保留工程关联和本机缓存，可使用“写回 FLP 副本”更新可识别的音符。改名、复制 Pattern、替换通道或新增自动化后请先验证一段。两个应用间通过工程文件交换，无法实时同步正在运行的窗口。
-
-目标格式为 FL Studio 20，其他版本可能更改内部事件。第三方插件状态、复杂路由和自动化不保证逐项等价。开始混音前建议逐轨独听，再检查主输出。这里的测试比较工程数据，尚未在 FL Studio 图形界面逐个另存验证。
-
-[源代码](../engine/fl_edit.py) · [离线回读测试](../tests/portable/test_release.py) · [包内音符统计与 SHA-256](../examples/archives.json)
-
+[归档与 SHA-256](../examples/archives.json)记录 Channel Rack 通道、音符 Pattern 数、音符事件和控制事件。控制事件包括速度等数据，不计作音符或乐器通道。核对工具会展开播放列表，检查插件类 ID、状态与源音色编号。详见[解析代码](../engine/fl_bridge.py)和[回读测试](../tests/portable/test_release.py)。

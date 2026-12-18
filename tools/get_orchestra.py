@@ -42,7 +42,7 @@ def extract(key,info):
         for f in z.infolist():
             path=(target/f.filename).resolve()
             if not path.is_relative_to(target) or f.is_dir() or '__MACOSX' in path.parts: continue
-            if path.suffix.lower() not in ('.sfz','.sf2','.flac','.ogg','.mp3','.wav','.aiff','.aif','.txt','.md','.pdf','.inc','.sfh','.cfg','.rtf','.xml','.csv','.sfzinc',''): continue
+            if path.name.lower()!='license.htm' and path.suffix.lower() not in ('.sfz','.sf2','.flac','.ogg','.mp3','.wav','.aiff','.aif','.txt','.md','.pdf','.inc','.sfh','.cfg','.rtf','.xml','.csv','.sfzinc',''): continue
             path.parent.mkdir(parents=True,exist_ok=True)
             with z.open(f) as src, path.open('wb') as dst: shutil.copyfileobj(src,dst,262144)
             total+=1

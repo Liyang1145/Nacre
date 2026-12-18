@@ -34,18 +34,19 @@ class Acoustic(Patch):
         return self.pick(p,v,seq,.30)
 
 def instruments():
-    manifest=json.loads((T/'origin.json').read_bytes())['patches']
+    origin=T/'origin.json'
+    manifest=json.loads(origin.read_bytes())['patches'] if origin.is_file() else {}
     for name,src,title,style,gm in [
         ('pipa','pipa','琵琶 · 弹挑与推弦','pluck',105),
         ('zheng','guzheng','古筝 · 分弦采样','pluck',107),
         ('dizi','dizi','竹笛 · 分音与气口','sustain',77),
         ('harmonic','violin','独奏小提琴 · 高位与泛音','sustain',40)]:
         pairs=[]
-        for j,d in enumerate(manifest[src]):
+        for j,d in enumerate(manifest.get(src, [])):
             f=T/d['file'];k=d['key']
             if not f.exists():continue
             pairs.append((Region(f,k,k,k,tune=d['cents'],rotate=j),d))
-        if name=='dizi':
+        if name=='dizi' and pairs:
             # Outside the natural compass of these flute recordings use actual piccolo
             # notes, named transparently in the score. Do not speed up a G6 into a D7.
             file=LIB/'vpo/Virtual-Playing-Orchestra3/Woodwinds/piccolo-SOLO-sustain.sfz'

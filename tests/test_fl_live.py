@@ -22,7 +22,7 @@ def mini():
                 Track(id='su-vn',name='第一提琴',instrument='ViolinEnsSusVib',notes=[(0,63,1,89),(9,71,.6,78)])])
 
 def test_state_parsing():
-    for n in range(1,58):
+    for n in range(1,len(live.catalog())+1):
         data=live.wrap(live.patch(n))
         assert live.read_slot(data)==n
         assert live.read_slot(live.change_slot(data,34))==34
@@ -58,11 +58,11 @@ def test_connected_changes(tmp_path):
     r,metadata=fl.load_project(out,'back')
     assert r.tracks==changed.tracks and metadata['live_instances']==2
     assert [(k,v)for k,v in decode(out)[2]if k not in (213,224)]==[(k,v)for k,v in events if k not in (213,224)]
-    changed.tracks[0].instrument='steinway'
+    changed.tracks[0].instrument='ocean'
     with pytest.raises(ValueError):fl.save_to_original(changed)
 
 def test_mixed_project(tmp_path):
-    p=mini();p.tracks[1].instrument='steinway'
+    p=mini();p.tracks[1].instrument='ocean'
     rep=write_editable(p,tmp_path,live=True)
     assert rep['live_instances']==1 and rep['guide_samples']==1 and rep['warnings']
     q,info=fl.import_project(io.BytesIO((tmp_path/'Nacre_Live.zip').read_bytes()),'portable.zip')
@@ -83,9 +83,10 @@ def test_vst3_instrument():
     import pedalboard as pb
     v=pb.load_plugin(str(live.BINARY))
     assert v.is_instrument
-    v.parameters['part'].raw_value=3/56
+    steps=len(live.catalog())-1
+    v.parameters['part'].raw_value=3/steps
     initial=v.raw_state
-    v.parameters['part'].raw_value=19/56;assert str(v.part).startswith('20 ')
+    v.parameters['part'].raw_value=19/steps;assert str(v.part).startswith('20 ')
     v.raw_state=initial;assert str(v.part).startswith('04 ')
     def play(events,seconds=1.9,fs=48000):
         x=v(events,duration=seconds,sample_rate=fs,num_channels=2,buffer_size=256,reset=True)
@@ -100,4 +101,11 @@ def test_vst3_instrument():
     for rate in (44100,48000,96000):
         x=play([([144,69,93],.01),([144,72,85],.18),([128,69,0],.44),([128,72,0],.71)],1.4,rate)
         assert np.max(abs(x[:,:rate]))>.01 and not np.any(x[:,-2400:])
+    for row in live.catalog():
+        if row['patch'] not in {'holm-c5','steinway','steinway-dry'}:continue
+        v.parameters['part'].raw_value=(row['slot']-1)/steps
+        short=play(pair)
+        held=play([([176,64,127],.01),*pair,([176,64,0],1.37)])
+        assert np.max(abs(short[:,39000:]))<1e-6
+        assert np.max(abs(held[:,40000:60000]))>.0001
 

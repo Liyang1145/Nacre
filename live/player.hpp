@@ -16,12 +16,12 @@
 extern "C" IMAGE_DOS_HEADER __ImageBase;
 namespace nacre {
 using std::clamp;
-constexpr int Slots=57,Poly=64;
+constexpr int Slots=144,Poly=64;
 constexpr uint32_t format=0x314c434e;
 enum Param {Preset, Gain, Attack, Release, Expression, Wheel, Damper, Bypass, Count};
-constexpr double defaults[Count]={22./56.,.625,.116,.28,1.,.5,0.,0.};
+constexpr double defaults[Count]={22./(Slots-1),.625,.116,.28,1.,.5,0.,0.};
 constexpr double minVal[Count]={1,-36,1,12,0,-12,0,0};
-constexpr double maxVal[Count]={57,12,160,720,100,12,1,1};
+constexpr double maxVal[Count]={Slots,12,160,720,100,12,1,1};
 inline double safe(double v,double fallback=0){return std::isfinite(v)?clamp(v,0.,1.):fallback;}
 inline double display(int k,double v){
     if(k==Attack || k==Release)v*=v;

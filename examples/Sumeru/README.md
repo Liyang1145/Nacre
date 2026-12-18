@@ -1,20 +1,25 @@
-# 须弥 Sumeru · v2.7
+# 须弥 v2.7
 
-陈致逸 / HOYO-MiX《智妙明论之林》专辑《须弥 Sumeru》非官方管弦与民族器乐听写重演。61 条演奏轨，7,339 个起音，154 条逐音弯音，285.16 秒。
+HOYO-MiX · 陈致逸 · 非官方器乐听写。气鸣声部用直笛及中音长笛代奏，乌德琴声部用尼龙弦代奏。西塔尔、萨兹、曼陀林与手鼓各有独立映射。弯音和重复拨弦的奏法仍需按所用音源调整。
 
-[可编辑 FLP 卷帘整包（61 个预听 WAV）](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_MIDI.zip) · [Nacre Live 插件版（55 轨插件 + 6 WAV）](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_Live.zip) · [Nacre 源工程](../../projects/须弥%20Sumeru%20·%20v2.7.nacre) · [完整 MIDI](Sumeru.mid)
+## 工程与音符
 
-## A3 五线谱总谱与演奏谱包（59 声部 / 60 行谱表 · 7,339/7,339 零漏音）
+**61 个音符通道，7,339 个音符。** 以下版本共用同一份谱面。通道数只统计 FL Channel Rack，钢琴卷帘的音符可以修改。轨名不保证与实际发声音色一致。
 
-- **全编总谱（31 页 A3，含 154 条弯音附表）**：[PDF](Score/Sumeru_Full_Score.pdf) · [MusicXML 4.0](Score/Sumeru_Full_Score.musicxml) · [MuseScore 4](Score/Sumeru_Full_Score.mscz)
-- **演奏版总谱（32 页 A3，隐藏空行 + A–AD 30 排练号与弯音双向跳转）**：[PDF](Score/Sumeru_Performance_Score.pdf) · [MusicXML 4.0](Score/Sumeru_Performance_Score.musicxml) · [MuseScore 4](Score/Sumeru_Performance_Score.mscz)
-- **合排速查与便携谱包**：[合排速查 2 页 PDF](Score/Sumeru_Rehearsal_Guide.pdf) · [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Pack.zip)
+- [v2 全插件](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/v2/Nacre_Live.zip) 有 61 个 Nacre Live 插件通道、0 个 WAV 通道。请先[构建插件及本地库](../../live/README.md)，再打开 `Nacre_Live.flp`。缺录音的槽位只能合成预览，详见[音色来源](../../docs/Soundbanks-and-Plugins.md)。
+- [卷帘骨架](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_MIDI.zip) 有 0 个插件通道、61 个单音占位 WAV。解压后打开 `Nacre_MIDI.flp` 只用于核对音高和节拍，制作前请换音源。
+- [MIDI](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Sumeru.mid) · [Nacre 源工程](../../projects/须弥%20Sumeru%20·%20v2.7.nacre) · [FL Studio 交换说明](../../docs/FL-Studio.md)
+- [旧 Live 混合包](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/FL-Studio/Nacre_Live.zip) 有 55 个插件通道、6 个单音占位 WAV 通道。
 
-## v2.6 → v2.7 修订要点（16 组随机等响盲听择优合入 3 组）
+## 五线谱
 
-- **01:45.44–01:46.37（气鸣短句）**：中音长笛前五音收短，首音与第四音补入轻圆号同度衬托，完整保留 34 音及七轮交替。
-- **03:09.79–03:19.63（三连下中层短拨）**：萨兹承担 D3、E3 反复，曼陀林点出 C4、B3、A3，减轻短弓/扫弦/竖琴给中层内声留出清晰空间。
-- **03:19.63–03:26.55（密拨与内声应答）**：萨兹由 G3 转 A3，曼陀林与古典吉他分奏，独奏中提琴保持应答走向，并修正 `200.495–203.175s` 4 处弱证据音高（C4 / G4 / E3 / F♯3）。
-- 完整保留六组三连音 113 个主音锚点、`4:18` 300 个核对事件及全曲自然尾响，324 处采样延展接缝最大差 `0.04 dB`，两份 FL Studio 工程均完成桥接回导校验。
+MusicXML 含 59 个声部、60 行初始谱表、146 小节。多个音符通道可合并到同一谱表。
 
-仓库不含原曲录音或第三方采样音频。
+| 版本 | PDF | 制谱文件 |
+| --- | --- | --- |
+| 演奏版 | [32 页](Score/Sumeru_Performance_Score.pdf) | [MuseScore](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Score.mscz) · [MusicXML](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Score.musicxml) |
+| 全编 | [31 页](Score/Sumeru_Full_Score.pdf) | [MuseScore](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Full_Score.mscz) · [MusicXML](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Full_Score.musicxml) |
+
+[合排速查 PDF](Score/Sumeru_Rehearsal_Guide.pdf) · [演奏谱包 ZIP](https://raw.githubusercontent.com/Liyang1145/Nacre/main/examples/Sumeru/Score/Sumeru_Performance_Pack.zip) 含演奏版 PDF、MSCZ、MusicXML 和速查 PDF。
+
+原作权利归相应权利人。音高、节奏和配器可能有误。文件回读无法验证各版本 FL Studio 的实际播放效果。

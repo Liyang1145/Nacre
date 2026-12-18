@@ -7,8 +7,38 @@ import pytest
 import soundfile as sf
 from engine import ROOT, api, fl_bridge, fl_edit, project
 from engine.midi import export_midi
+from tools import audit_public
 
 cases = json.loads((ROOT / 'examples' / 'archives.json').read_bytes())
+
+
+def test_public_tables_and_links():
+    rows = audit_public.archives()
+    assert [row for row in rows if Path(row['path']).name.startswith('Nacre_')] == cases
+    assert not audit_public.markdown()['errors']
+    assert len(audit_public.check_tables(rows, audit_public.scores())) == 8
+
+
+def test_hope_lead_includes_backing():
+    def notes(name):
+        midi = mido.MidiFile(ROOT / f'examples/HopeFeathers/HopeFeathers_{name}.mid', charset='utf8')
+        assert midi.ticks_per_beat == 960
+        result = {}
+        for track in midi.tracks[1:]:
+            tick = 0
+            assert track.name not in result
+            events = result[track.name] = []
+            for msg in track:
+                tick += msg.time
+                if msg.type == 'note_on' and msg.velocity:
+                    events.append((tick, msg.note, msg.velocity))
+        return result
+
+    lead = notes('Lead')
+    assert len(lead.pop('flute')) == len(lead.pop('solo')) == 368
+    assert len(lead) == 32 and sum(map(len, lead.values())) == 8551
+    assert lead == notes('Backing')
+
 
 def test_first_launch():
     cfg = api.start()

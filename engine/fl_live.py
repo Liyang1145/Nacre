@@ -14,11 +14,23 @@ CID=uuid.UUID('6E414352-4C56-3031-AF91-BA4E074C23AE')
 NAME='Nacre Live'
 STATE=struct.Struct('<II8d')
 MAGIC=0x314c434e
+# Normalized Part values depend on the saved state version. Never renumber
+# the legacy prefix: old projects encode slot 57 as 1.0.
+SLOT_COUNTS={1:57, 2:144}
+
+def state_part(slot):
+    version=1 if slot<=SLOT_COUNTS[1] else 2
+    if not 1<=slot<=SLOT_COUNTS[version]:raise ValueError('音色编号错误')
+    return version,(slot-1)/(SLOT_COUNTS[version]-1)
+
 def catalog():
     path=BASE/'bank.json'
     if not path.exists():return []
     d=json.loads(path.read_bytes())
-    if d.get('version')!=1 or len(d.get('slots',[]))!=57:return []
+    if d.get('version')!=1 or len(d.get('slots',[])) not in SLOT_COUNTS.values():return []
+    fixed=json.loads((BASE.parent/'slots.json').read_bytes())
+    if any(row.get('slot')!=i+1 or row.get('patch')!=fixed[i]['patch']
+           for i,row in enumerate(d['slots'])):return []
     return d['slots']
 
 def available():
@@ -28,6 +40,9 @@ def available():
 def slots_for(project):
     available_slots=catalog()
     if not available_slots or not available():raise ValueError('未安装 Nacre Live 音色库')
+    return map_slots(project,available_slots)
+
+def map_slots(project,available_slots):
     out={}
     for j,tr in enumerate(project.tracks):
         slots=[s for s in available_slots if s['patch']==tr.instrument]
@@ -39,8 +54,8 @@ def slots_for(project):
 
 def tag(k,value):return struct.pack('<III',k,len(value),0)+value
 def patch(slot,vol=.745):
-    if not 1<=slot<=57:raise ValueError('音色编号错误')
-    payload=STATE.pack(MAGIC,1,(slot-1)/56,vol,.116,.28,1.,.5,0.,0.)
+    version,x=state_part(slot)
+    payload=STATE.pack(MAGIC,version,x,vol,.116,.28,1.,.5,0.,0.)
     return struct.pack('<I',1)+tag(1,struct.pack('<I60x',1))+tag(3,payload)
 def wrap(state=b''):
     flags=bytes.fromhex('00ffffffffffffffff087d5000000000000000000000000000')
@@ -82,7 +97,8 @@ def offsets(data):
         for code,a,b in records(data,l+4,h):
             if code not in (3,4)or b-a!=STATE.size:continue
             magic,ver,x,*_=STATE.unpack_from(data,a)
-            if magic==MAGIC and ver==1 and math.isfinite(x)and 0<=x<=1:found.append((a+8,1+round(x*56)))
+            if magic==MAGIC and ver in SLOT_COUNTS and math.isfinite(x)and 0<=x<=1:
+                found.append((a+8,1+int(x*(SLOT_COUNTS[ver]-1)+.5)))
     return found
 def read_slot(data):
     pos=offsets(data)
@@ -105,14 +121,14 @@ def changes(channels,link,project):
     choices={}
     for tr in project.tracks:
         j=link.get(tr.id);prev=channels.get(j,{}).get('live_slot')
-        if not prev or slots[prev-1]['patch']==tr.instrument:continue
+        if not prev or prev>len(slots) or slots[prev-1]['patch']==tr.instrument:continue
         slot=next((s for s in slots if s['patch']==tr.instrument),None)
         if not slot:raise ValueError('目标音色未收录于 Nacre Live，请用 FL 可编辑工程 ZIP 另行导出')
         choices[j]=slot['slot']
     return choices
 def change_slot(data,slot):
-    if not 1<=slot<=57:raise ValueError('无效声部')
+    version,x=state_part(slot)
     result=bytearray(data)
-    for pos,_ in offsets(data):struct.pack_into('<d',result,pos,(slot-1)/56)
+    for pos,_ in offsets(data):struct.pack_into('<Id',result,pos-4,version,x)
     return bytes(result)
 

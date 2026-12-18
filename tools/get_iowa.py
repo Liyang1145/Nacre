@@ -11,6 +11,7 @@ def discover(name):
         yield f'iowa-{name}-{i}',('iowa/'+name,urljoin(url,loc))
 
 if __name__=='__main__':
+    TMP.mkdir(exist_ok=True)
     names=['altoflute','Cello','BbBassClarinet','BassFlute','Violin','Oboe','Horn','Flute','Viola','DoubleBass','Bassoon','BbClarinet','BbTrumpet','TenorTrombone','BassTrombone','Tuba']
     log=ROOT/'library'/'iowa.json'
     results=json.loads(log.read_bytes()) if log.exists() else {}

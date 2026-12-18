@@ -16,6 +16,7 @@ def chosen(p):
 
 def run():
     cache = ROOT / '_work' / 'VCSL.json'
+    cache.parent.mkdir(exist_ok=True)
     if not cache.exists():
         url = 'https://api.github.com/repos/sgossner/VCSL/git/trees/'+PIN+'?recursive=1'
         cache.write_bytes(httpx.get(url,timeout=40).raise_for_status().content)
@@ -24,7 +25,7 @@ def run():
     work = [x for x in index['tree'] if chosen(x['path'])]
     print('Total',len(work),sum(x['size'] for x in work)//1000000,'MB', flush=True)
     base = (ROOT / 'library' / 'colors').resolve()
-    base.mkdir(exist_ok=True)
+    base.mkdir(exist_ok=True,parents=True)
     # Avoid concurrent GetFinalPathNameByHandle calls while creating a parent.
     for x in work:
         dest=base/x['path']
